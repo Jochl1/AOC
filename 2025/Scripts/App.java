@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import days.*;
 import jochli.terminal.TerminalManager;
-import jochli.terminal.TerminalManager.Color;
 
 public class App
 {
@@ -19,8 +18,6 @@ public class App
 
     private static void run()
     {
-        terminal.setTextColor(Color.Green);
-
         int day = terminal.readInt("Which day do you want to load: ", 1, 12);
         int part = terminal.readInt("Which part do you want to solve: ", 1, 2);
         String[] input = readInput(System.getProperty("user.dir") + "/2025/Inputs/day" + day + ".txt");

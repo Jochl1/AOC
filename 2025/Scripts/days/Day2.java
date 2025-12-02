@@ -9,8 +9,11 @@ public class Day2 implements Problem
         long[][] ids = inputToIDs(input);
         long total = 0;
 
+        terminal.addProgressBar("Progress", ids.length - 1);
+
         for (int i = 0; i < ids.length; i++)
         {
+            terminal.updateProgressBar(i);
             total += checkDuplicate(ids[i], false);
         }
 
