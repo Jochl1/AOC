@@ -23,7 +23,7 @@ public class App
 
         int day = terminal.readInt("Which day do you want to load: ", 1, 12);
         int part = terminal.readInt("Which part do you want to solve: ", 1, 2);
-        String[] input = readInput("C:/Users/Johann/Desktop/AOC 2025/Inputs/day" + day + ".txt");
+        String[] input = readInput(System.getProperty("user.dir") + "/2025/Inputs/day" + day + ".txt");
 
         if (part == 1)
             problems[day - 1].solvePart1(input, terminal);
