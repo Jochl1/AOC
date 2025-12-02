@@ -70,10 +70,25 @@ class Print
         return sb.toString();
     }
 
-    static void clear()
+    static void clear() 
     {
-        System.out.print("\033[3J\033[H\033[2J");
-        System.out.flush();
+        try 
+        {
+            if (System.getProperty("os.name").toLowerCase().contains("windows")) 
+            {
+                new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
+            } 
+            else 
+            {
+                new ProcessBuilder("clear").inheritIO().start().waitFor();
+            }
+        } 
+        catch (Exception e) 
+        {
+            // fallback
+            System.out.print("\033[H\033[2J");
+            System.out.flush();
+        }
     }
 
     public void setStyle(boolean bold, boolean italic, boolean underline, boolean strikethrough)
