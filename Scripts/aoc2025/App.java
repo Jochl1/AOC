@@ -11,14 +11,12 @@ public class App
 
     public static void main(String[] args)
     {
-        terminal.println("-----{ Advent of Code 1 }-----");
+        terminal.println("-----{ Advent of Code 2025 }-----");
         run();
     }
 
     private static void run()
     {
-        terminal.println(System.getProperty("user.dir"));
-
         int day = terminal.readInt("Which day do you want to load: ", 1, 12);
         int part = terminal.readInt("Which part do you want to solve: ", 1, 2);
         String[] input = ReadInput.readInputAsStringArray(2025, day);
@@ -35,7 +33,5 @@ public class App
         else
             terminal.println("Good bye!");
     }
-
-    
 
 }
