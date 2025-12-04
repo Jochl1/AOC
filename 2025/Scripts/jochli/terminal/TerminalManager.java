@@ -44,7 +44,7 @@ public class TerminalManager
         if (!Objects.isNull(progressBar))
         {
             progressBar = null;
-            message = "\n" + message;
+            print("\n");
         }
 
         printer.print(message);
@@ -52,7 +52,8 @@ public class TerminalManager
 
     public void println(Object message)
     {
-        print(message + "\n");
+        print(message);
+        print("\n");
     }
 
     public void setStyle(boolean bold, boolean italic, boolean underline, boolean strikethrough)

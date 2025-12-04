@@ -32,7 +32,8 @@ class Print
         if (message != null && message.getClass().isArray())
         {
             text = renderArray(message);
-        } else
+        } 
+        else
         {
             text = String.valueOf(message);
         }
@@ -54,7 +55,7 @@ class Print
             if (element != null && element.getClass().isArray())
             {
                 // recurse if nested array
-                sb.append(renderArray(element));
+                sb.append("\n" + renderArray(element));
             } else
             {
                 sb.append(String.valueOf(element));
