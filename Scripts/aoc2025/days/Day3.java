@@ -1,4 +1,4 @@
-package days;
+package aoc2025.days;
 import java.math.BigInteger;
 
 import jochli.terminal.TerminalManager;

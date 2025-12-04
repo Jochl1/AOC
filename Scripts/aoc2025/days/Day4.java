@@ -1,4 +1,4 @@
-package days;
+package aoc2025.days;
 import helpers.RemoveResult;
 import jochli.terminal.TerminalManager;
 

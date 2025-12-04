@@ -11,4 +11,3 @@ public class RemoveResult
         this.count = count;
     }
 }
-

@@ -1,7 +1,7 @@
-package days;
+package aoc2024.days;
 import jochli.terminal.TerminalManager;
 
-public class Day6 implements Problem {
+public class Day11 implements Problem {
 
     public void solvePart1(String[] input, TerminalManager terminal) 
     {

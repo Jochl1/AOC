@@ -1,9 +1,8 @@
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.util.ArrayList;
-import java.util.Scanner;
-import days.*;
+package aoc2025;
+
+import aoc2025.days.*;
 import jochli.terminal.TerminalManager;
+import helpers.ReadInput;
 
 public class App
 {
@@ -12,15 +11,17 @@ public class App
 
     public static void main(String[] args)
     {
-        terminal.println("-----{ Advent of Code 2025 }-----");
+        terminal.println("-----{ Advent of Code 1 }-----");
         run();
     }
 
     private static void run()
     {
+        terminal.println(System.getProperty("user.dir"));
+
         int day = terminal.readInt("Which day do you want to load: ", 1, 12);
         int part = terminal.readInt("Which part do you want to solve: ", 1, 2);
-        String[] input = readInput(System.getProperty("user.dir") + "/2025/Inputs/day" + day + ".txt");
+        String[] input = ReadInput.readInputAsStringArray(2025, day);
 
         if (part == 1)
             problems[day - 1].solvePart1(input, terminal);
@@ -35,28 +36,6 @@ public class App
             terminal.println("Good bye!");
     }
 
-    private static String[] readInput(String path)
-    {
-        File file = new File(path);
-        ArrayList<String> rawData = new ArrayList<String>();
-
-        try (Scanner reader = new Scanner(file))
-        {
-            while (reader.hasNextLine())
-                rawData.add(reader.nextLine());
-        } catch (FileNotFoundException e)
-        {
-            terminal.println(e);
-        }
-
-        String[] data = new String[rawData.size()];
-
-        for (int i = 0; i < data.length; i++)
-        {
-            data[i] = rawData.get(i);
-        }
-
-        return data;
-    }
+    
 
 }
