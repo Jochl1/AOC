@@ -45,4 +45,9 @@ class ProgressBar
             sb.append(String.format("%3d%%", (int) (progress * 100)));
         return sb.toString();
     }
+
+    public int getCurrent()
+    {
+        return current;
+    }
 }

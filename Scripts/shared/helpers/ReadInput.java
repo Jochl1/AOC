@@ -56,6 +56,11 @@ public class ReadInput
 
     public static String[] splitStringArray(String[] input, String regexSplit)
     {
+        return mergeArray(input).split(regexSplit);
+    }
+
+    public static String mergeArray(String[] input)
+    {
         StringBuilder data = new StringBuilder();
 
         for (int i = 0; i < input.length; i++)
@@ -63,7 +68,7 @@ public class ReadInput
             data.append(input[i]);
         }
 
-        return data.toString().split(regexSplit);
+        return data.toString();
     }
 
     // #region ArrayParsing

@@ -129,6 +129,15 @@ public class TerminalManager
         printer.print("\r" + progressBar.buildLine());
     }
 
+    public void stepProgressBar()
+    {
+        if (progressBar == null)
+            return;
+
+        progressBar.setValue(progressBar.getCurrent() + 1);
+        printer.print("\r" + progressBar.buildLine());
+    }
+
     // #endregion
 
     // #region Keyboard
