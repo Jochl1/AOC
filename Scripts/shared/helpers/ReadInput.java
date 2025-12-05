@@ -92,4 +92,45 @@ public class ReadInput
         return grid;
     }
 
+    public static String[][] stringArrayToNArrays(String[] input, String regexSplit)
+    {
+        if (input.length == 0)
+            return null;
+
+        ArrayList<ArrayList<String>> result = new ArrayList<ArrayList<String>>();
+        int n = input[0].split(regexSplit).length;
+
+        result.clear();
+        for (int i = 0; i < n; i++)
+        {
+            result.add(new ArrayList<>());
+        }
+
+        for (int i = 0; i < input.length; i++)
+        {
+            String[] parts = input[i].split(regexSplit);
+            for (int j = 0; j < parts.length; j++)
+            {
+                result.get(j).add(parts[j]);
+            }
+        }
+
+        String[][] array = new String[n][];
+        for (int i = 0; i < n; i++)
+            array[i] = result.get(i).toArray(new String[0]);
+
+        return array;
+    }
+
+    public static long[] stringArrayToLongArray(String[] input)
+    {
+        long[] result = new long[input.length];
+
+        for (int i = 0; i < input.length; i++)
+        {
+            result[i] = Long.parseLong(input[i]);
+        }
+
+        return result;
+    }
 }

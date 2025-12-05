@@ -19,7 +19,7 @@ public class App
     {
         int day = terminal.readInt("Which day do you want to load: ", 1, 12);
         int part = terminal.readInt("Which part do you want to solve: ", 1, 2);
-        ReadInput readInput = new ReadInput(2025, day);
+        ReadInput readInput = new ReadInput(2024, day);
 
         if (part == 1)
             problems[day - 1].solvePart1(readInput.readInputAsStringArray(), terminal);
