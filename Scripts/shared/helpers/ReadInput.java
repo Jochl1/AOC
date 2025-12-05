@@ -4,9 +4,21 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.function.Function;
 
 public class ReadInput
 {
+    /*
+     * Grids are two dimensional arrays like String[][] they are
+     * String[row][colum] eg String[0] is an array containing all the values of
+     * the first row or the first element of each colum
+     * 
+     * the method transposeGrid flips this structure now they are
+     * String[colum][row] making it easy to only get certain colums eg String[0]
+     * is an array containing all the values of the first colum or the first
+     * element of each row
+     */
+
     private int year;
     private int day;
 
@@ -42,29 +54,6 @@ public class ReadInput
         return data;
     }
 
-    public static Range[] stringArrayToRangeArray(String[] input)
-    {
-        return stringArrayToRangeArray(input, "-");
-    }
-
-    public static Range[] stringArrayToRangeArray(String[] input, String regexSplit)
-    {
-        Range[] ranges = new Range[input.length];
-
-        for (int i = 0; i < input.length; i++)
-        {
-            String[] rawIDs = input[i].split(regexSplit);
-            ranges[i] = new Range(Long.parseLong(rawIDs[0]), Long.parseLong(rawIDs[1]));
-        }
-
-        return ranges;
-    }
-
-    public static String[] splitStringArray(String[] input)
-    {
-        return splitStringArray(input, ",");
-    }
-
     public static String[] splitStringArray(String[] input, String regexSplit)
     {
         StringBuilder data = new StringBuilder();
@@ -74,63 +63,77 @@ public class ReadInput
             data.append(input[i]);
         }
 
-        return data.toString().split(",");
+        return data.toString().split(regexSplit);
     }
 
-    public static boolean[][] stringArrayToBooleanGrid(String[] input, Character match)
+    // #region ArrayParsing
+
+    @SuppressWarnings("unchecked")
+    public static <T> T[] parseStringArray(String[] input, Function<String, T> parser, Class<T> clazz)
     {
-        boolean[][] grid = new boolean[input.length][input[0].length()];
+        T[] result = (T[]) java.lang.reflect.Array.newInstance(clazz, input.length);
 
         for (int i = 0; i < input.length; i++)
         {
-            for (int j = 0; j < input[0].length(); j++)
-            {
-                grid[i][j] = match.equals(input[i].charAt(j));
-            }
-        }
-
-        return grid;
-    }
-
-    public static String[][] stringArrayToNArrays(String[] input, String regexSplit)
-    {
-        if (input.length == 0)
-            return null;
-
-        ArrayList<ArrayList<String>> result = new ArrayList<ArrayList<String>>();
-        int n = input[0].split(regexSplit).length;
-
-        result.clear();
-        for (int i = 0; i < n; i++)
-        {
-            result.add(new ArrayList<>());
-        }
-
-        for (int i = 0; i < input.length; i++)
-        {
-            String[] parts = input[i].split(regexSplit);
-            for (int j = 0; j < parts.length; j++)
-            {
-                result.get(j).add(parts[j]);
-            }
-        }
-
-        String[][] array = new String[n][];
-        for (int i = 0; i < n; i++)
-            array[i] = result.get(i).toArray(new String[0]);
-
-        return array;
-    }
-
-    public static long[] stringArrayToLongArray(String[] input)
-    {
-        long[] result = new long[input.length];
-
-        for (int i = 0; i < input.length; i++)
-        {
-            result[i] = Long.parseLong(input[i]);
+            result[i] = parser.apply(input[i]);
         }
 
         return result;
     }
+
+    // #endregion
+
+    // #region Grids
+
+    public static String[][] stringArrayToStringGrid(String[] input, String regexSplit)
+    {
+        String[][] grid = new String[input.length][];
+        for (int i = 0; i < input.length; i++)
+        {
+            grid[i] = input[i].split(regexSplit);
+        }
+        return grid;
+    }
+
+    public static String[][] transposeStringGrid(String[][] input)
+    {
+        ArrayList<ArrayList<String>> temp = new ArrayList<>();
+        for (int i = 0; i < input.length; i++)
+        {
+            for (int j = 0; j < input[i].length; j++)
+            {
+                while (temp.size() <= j)
+                    temp.add(new ArrayList<>());
+                temp.get(j).add(input[i][j]);
+            }
+        }
+
+        // convert ArrayList<ArrayList<String>> to String[][]
+        String[][] transposed = new String[temp.size()][];
+        for (int i = 0; i < temp.size(); i++)
+        {
+            transposed[i] = temp.get(i).toArray(new String[0]);
+        }
+
+        return transposed;
+    }
+
+    @SuppressWarnings("unchecked")
+    public static <T> T[][] parseStringGrid(String[][] input, Function<String, T> parser, Class<T> clazz)
+    {
+        T[][] result = (T[][]) java.lang.reflect.Array.newInstance(clazz, input.length, 0);
+
+        for (int i = 0; i < input.length; i++)
+        {
+            result[i] = (T[]) java.lang.reflect.Array.newInstance(clazz, input[i].length);
+            for (int j = 0; j < input[i].length; j++)
+            {
+                result[i][j] = parser.apply(input[i][j]);
+            }
+        }
+
+        return result;
+    }
+
+    // #endregion
 }

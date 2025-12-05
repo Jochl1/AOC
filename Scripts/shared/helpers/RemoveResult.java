@@ -1,11 +1,11 @@
 package helpers;
 
-public class RemoveResult 
+public class RemoveResult
 {
-    public boolean[][] grid;
+    public Boolean[][] grid;
     public int count;
 
-    public RemoveResult(boolean[][] grid, int count) 
+    public RemoveResult(Boolean[][] grid, int count)
     {
         this.grid = grid;
         this.count = count;

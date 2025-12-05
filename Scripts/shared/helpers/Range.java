@@ -16,4 +16,10 @@ public class Range
         this.min = min;
         this.max = max;
     }
+
+    public static Range parseRange(String s)
+    {
+        String[] rawIDs = s.split("-");
+        return new Range(Long.parseLong(rawIDs[0]), Long.parseLong(rawIDs[1]));
+    }
 }

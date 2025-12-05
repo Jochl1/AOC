@@ -8,8 +8,8 @@ public class Day2 implements Problem
 {
     public void solvePart1(String[] input, TerminalManager terminal)
     {
-        input = ReadInput.splitStringArray(input);
-        Range[] ids = ReadInput.stringArrayToRangeArray(input);
+        input = ReadInput.splitStringArray(input, ",");
+        Range[] ids = ReadInput.parseStringArray(input, Range::parseRange, Range.class);
 
         long total = 0;
 
@@ -26,8 +26,8 @@ public class Day2 implements Problem
 
     public void solvePart2(String[] input, TerminalManager terminal)
     {
-        input = ReadInput.splitStringArray(input);
-        Range[] ids = ReadInput.stringArrayToRangeArray(input);
+        input = ReadInput.splitStringArray(input, ",");
+        Range[] ids = ReadInput.parseStringArray(input, Range::parseRange, Range.class);
 
         long total = 0;
 

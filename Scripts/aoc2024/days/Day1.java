@@ -10,11 +10,12 @@ public class Day1 implements Problem
 
     public void solvePart1(String[] input, TerminalManager terminal)
     {
-        String[][] lists = ReadInput.stringArrayToNArrays(input, "   ");
+        String[][] lists = ReadInput.stringArrayToStringGrid(input, "   ");
+        lists = ReadInput.transposeStringGrid(lists);
         terminal.println(lists[0].length);
 
-        long[] listA = ReadInput.stringArrayToLongArray(lists[0]);
-        long[] listB = ReadInput.stringArrayToLongArray(lists[1]);
+        Long[] listA = ReadInput.parseStringArray(lists[0], Long::parseLong, Long.class);
+        Long[] listB = ReadInput.parseStringArray(lists[1], Long::parseLong, Long.class);
 
         Arrays.sort(listA);
         Arrays.sort(listB);
@@ -33,11 +34,11 @@ public class Day1 implements Problem
 
     public void solvePart2(String[] input, TerminalManager terminal)
     {
-        String[][] lists = ReadInput.stringArrayToNArrays(input, "   ");
+        String[][] lists = ReadInput.stringArrayToStringGrid(input, "   ");
         terminal.println(lists[0].length);
 
-        long[] listA = ReadInput.stringArrayToLongArray(lists[0]);
-        long[] listB = ReadInput.stringArrayToLongArray(lists[1]);
+        Long[] listA = ReadInput.parseStringArray(lists[0], Long::parseLong, Long.class);
+        Long[] listB = ReadInput.parseStringArray(lists[1], Long::parseLong, Long.class);
 
         Arrays.sort(listA);
         Arrays.sort(listB);
@@ -54,7 +55,7 @@ public class Day1 implements Problem
         terminal.println("Similarity score: " + sum);
     }
 
-    private long countAppearences(long[] list, long target)
+    private long countAppearences(Long[] list, Long target)
     {
         int count = 0;
 

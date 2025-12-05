@@ -9,8 +9,8 @@ public class Day4 implements Problem
 
     public void solvePart1(String[] input, TerminalManager terminal)
     {
-
-        boolean[][] grid = ReadInput.stringArrayToBooleanGrid(input, '@');
+        String[][] stringGrid = ReadInput.stringArrayToStringGrid(input, "");
+        Boolean[][] grid = ReadInput.parseStringGrid(stringGrid, s -> s.equals("@"), Boolean.class);
 
         terminal.addProgressBar("Progress", 1);
         RemoveResult result = removeAccessible(grid);
@@ -21,8 +21,9 @@ public class Day4 implements Problem
 
     public void solvePart2(String[] input, TerminalManager terminal)
     {
+        String[][] stringGrid = ReadInput.stringArrayToStringGrid(input, "");
+        Boolean[][] grid = ReadInput.parseStringGrid(stringGrid, s -> s.equals("@"), Boolean.class);
 
-        boolean[][] grid = ReadInput.stringArrayToBooleanGrid(input, '@');
         int count = 0;
         int steps = 10000;
 
@@ -46,9 +47,9 @@ public class Day4 implements Problem
         terminal.println("Rolls that can be acsessed: " + count + " (in " + steps + " iterations)");
     }
 
-    private RemoveResult removeAccessible(boolean[][] grid)
+    private RemoveResult removeAccessible(Boolean[][] grid)
     {
-        boolean[][] newGrid = new boolean[grid.length][grid[0].length];
+        Boolean[][] newGrid = new Boolean[grid.length][grid[0].length];
         int count = 0;
 
         for (int i = 0; i < grid.length; i++)
@@ -68,7 +69,7 @@ public class Day4 implements Problem
         return new RemoveResult(newGrid, count);
     }
 
-    private boolean canBeAccessed(boolean[][] grid, int x, int y)
+    private boolean canBeAccessed(Boolean[][] grid, int x, int y)
     {
         int count = 0;
 
@@ -93,7 +94,7 @@ public class Day4 implements Problem
         return count < 4;
     }
 
-    private boolean isInBounds(boolean[][] grid, int x, int y)
+    private boolean isInBounds(Boolean[][] grid, int x, int y)
     {
         if (x < 0 || y < 0)
             return false;
