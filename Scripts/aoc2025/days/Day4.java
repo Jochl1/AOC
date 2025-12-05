@@ -1,14 +1,16 @@
 package aoc2025.days;
+
+import helpers.ReadInput;
 import helpers.RemoveResult;
 import jochli.terminal.TerminalManager;
 
-public class Day4 implements Problem {
+public class Day4 implements Problem
+{
 
-
-
-    public void solvePart1(String[] input, TerminalManager terminal) 
+    public void solvePart1(String[] input, TerminalManager terminal)
     {
-        boolean[][] grid = inputToGrid(input);
+
+        boolean[][] grid = ReadInput.stringArrayToBooleanGrid(input, '@');
 
         terminal.addProgressBar("Progress", 1);
         RemoveResult result = removeAccessible(grid);
@@ -17,19 +19,21 @@ public class Day4 implements Problem {
         terminal.println("Rolls that can be acsessed: " + result.count);
     }
 
-    public void solvePart2(String[] input, TerminalManager terminal) 
+    public void solvePart2(String[] input, TerminalManager terminal)
     {
-        boolean[][] grid = inputToGrid(input);
+
+        boolean[][] grid = ReadInput.stringArrayToBooleanGrid(input, '@');
         int count = 0;
         int steps = 10000;
 
         terminal.addProgressBar("Progress", steps);
-        for (int i = 0; i < 10000; i++) 
+        for (int i = 0; i < 10000; i++)
         {
             terminal.updateProgressBar(i);
             RemoveResult result = removeAccessible(grid);
 
-            if (result.count == 0) {
+            if (result.count == 0)
+            {
                 steps = i;
                 break;
             }
@@ -42,19 +46,21 @@ public class Day4 implements Problem {
         terminal.println("Rolls that can be acsessed: " + count + " (in " + steps + " iterations)");
     }
 
-    private RemoveResult removeAccessible(boolean[][] grid) 
+    private RemoveResult removeAccessible(boolean[][] grid)
     {
         boolean[][] newGrid = new boolean[grid.length][grid[0].length];
         int count = 0;
 
-        for (int i = 0; i < grid.length; i++) 
+        for (int i = 0; i < grid.length; i++)
         {
-            for (int j = 0; j < grid[0].length; j++) 
+            for (int j = 0; j < grid[0].length; j++)
             {
-                if (grid[i][j]) 
+                if (grid[i][j])
                 {
-                    if (canBeAccessed(grid, i, j)) count++;
-                    else newGrid[i][j] = true;  
+                    if (canBeAccessed(grid, i, j))
+                        count++;
+                    else
+                        newGrid[i][j] = true;
                 }
             }
         }
@@ -62,38 +68,24 @@ public class Day4 implements Problem {
         return new RemoveResult(newGrid, count);
     }
 
-    private boolean[][] inputToGrid(String[] input) 
-    {
-        boolean[][] grid = new boolean[input.length][input[0].length()];
-
-        for (int i = 0; i < input.length; i++) 
-        {
-            for (int j = 0; j < input[0].length(); j++) 
-            {
-                Character roll = '@';
-                grid[i][j] = roll.equals(input[i].charAt(j));
-            }
-        }
-
-        return grid;
-    }
-    
-    private boolean canBeAccessed(boolean[][] grid, int x, int y) 
+    private boolean canBeAccessed(boolean[][] grid, int x, int y)
     {
         int count = 0;
 
-        for (int i = -1; i < 2; i++) 
+        for (int i = -1; i < 2; i++)
         {
-            for (int j = -1; j < 2; j++) 
+            for (int j = -1; j < 2; j++)
             {
                 int newX = x + i;
                 int newY = y + j;
 
-                if (i == 0 && j == 0) continue;
+                if (i == 0 && j == 0)
+                    continue;
 
-                if (isInBounds(grid, newX, newY)) 
+                if (isInBounds(grid, newX, newY))
                 {
-                    if (grid[newX][newY]) count++;
+                    if (grid[newX][newY])
+                        count++;
                 }
             }
         }
@@ -103,8 +95,10 @@ public class Day4 implements Problem {
 
     private boolean isInBounds(boolean[][] grid, int x, int y)
     {
-        if (x < 0 || y < 0) return false;
-        if (x >= grid.length || y >= grid[0].length) return false;
+        if (x < 0 || y < 0)
+            return false;
+        if (x >= grid.length || y >= grid[0].length)
+            return false;
 
         return true;
     }

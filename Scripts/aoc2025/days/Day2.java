@@ -1,12 +1,16 @@
 package aoc2025.days;
 
+import helpers.Range;
+import helpers.ReadInput;
 import jochli.terminal.TerminalManager;
 
 public class Day2 implements Problem
 {
     public void solvePart1(String[] input, TerminalManager terminal)
     {
-        long[][] ids = inputToIDs(input);
+        input = ReadInput.splitStringArray(input);
+        Range[] ids = ReadInput.stringArrayToRangeArray(input);
+
         long total = 0;
 
         terminal.addProgressBar("Progress", ids.length - 1);
@@ -14,7 +18,7 @@ public class Day2 implements Problem
         for (int i = 0; i < ids.length; i++)
         {
             terminal.updateProgressBar(i);
-            total += checkDuplicate(ids[i], false);
+            total += checkDuplicateInRange(ids[i].min, ids[i].max, false);
         }
 
         terminal.println("Sum of invalid IDs: " + total);
@@ -22,7 +26,9 @@ public class Day2 implements Problem
 
     public void solvePart2(String[] input, TerminalManager terminal)
     {
-        long[][] ids = inputToIDs(input);
+        input = ReadInput.splitStringArray(input);
+        Range[] ids = ReadInput.stringArrayToRangeArray(input);
+
         long total = 0;
 
         terminal.addProgressBar("Progress", ids.length - 1);
@@ -30,41 +36,17 @@ public class Day2 implements Problem
         for (int i = 0; i < ids.length; i++)
         {
             terminal.updateProgressBar(i);
-            total += checkDuplicate(ids[i], true);
+            total += checkDuplicateInRange(ids[i].min, ids[i].max, true);
         }
 
         terminal.println("Sum of invalid IDs: " + total);
     }
 
-    private long[][] inputToIDs(String[] input)
-    {
-        StringBuilder data = new StringBuilder();
-
-        for (int i = 0; i < input.length; i++)
-        {
-            data.append(input[i]);
-        }
-
-        input = data.toString().split(",");
-        long[][] ids = new long[input.length][2];
-
-        for (int i = 0; i < input.length; i++)
-        {
-            String[] rawIDs = input[i].split("-");
-            for (int j = 0; j < rawIDs.length; j++)
-            {
-                ids[i][j] = Long.parseLong(rawIDs[j]);
-            }
-        }
-
-        return ids;
-    }
-
-    private long checkDuplicate(long[] input, boolean checkNParts)
+    private long checkDuplicateInRange(long min, long max, boolean checkNParts)
     {
         long results = 0;
 
-        for (long i = input[0]; i < input[1] + 1; i++)
+        for (long i = min; i < max + 1; i++)
         {
             if (checkNParts)
             {

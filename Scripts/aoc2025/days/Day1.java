@@ -38,6 +38,7 @@ public class Day1 implements Problem
 
     public void solvePart2(String[] input, TerminalManager terminal)
     {
+
         int state = 50;
         int counter = 0;
 

@@ -19,12 +19,12 @@ public class App
     {
         int day = terminal.readInt("Which day do you want to load: ", 1, 12);
         int part = terminal.readInt("Which part do you want to solve: ", 1, 2);
-        String[] input = ReadInput.readInputAsStringArray(2024, day);
+        ReadInput readInput = new ReadInput(2025, day);
 
         if (part == 1)
-            problems[day - 1].solvePart1(input, terminal);
+            problems[day - 1].solvePart1(readInput.readInputAsStringArray(), terminal);
         else
-            problems[day - 1].solvePart2(input, terminal);
+            problems[day - 1].solvePart2(readInput.readInputAsStringArray(), terminal);
 
         boolean again = terminal.readString("Do you want to load another day: ", new String[] { "yes", "no", "y", "n" }) % 2 == 0;
 

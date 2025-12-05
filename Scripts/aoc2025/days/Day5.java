@@ -11,6 +11,7 @@ public class Day5 implements Problem
 
     public void solvePart1(String[] input, TerminalManager terminal)
     {
+
         RangeIdResult result = splitInputIntoRangeId(input);
         int counter = 0;
         result.ranges = mergeRanges(result.ranges);
