@@ -10,7 +10,7 @@ public class Day2 implements Problem
 
     public void solvePart1(String[] input, TerminalManager terminal)
     {
-        String[][] stringGrid = ReadInput.stringArrayToStringGrid(input, " ");
+        String[][] stringGrid = ReadInput.stringArrayToStringGrid(input, " ", false);
         Long[][] grid = ReadInput.parseStringGrid(stringGrid, Long::parseLong, Long.class);
 
         terminal.addProgressBar("Progress", grid.length - 1);
@@ -30,7 +30,7 @@ public class Day2 implements Problem
 
     public void solvePart2(String[] input, TerminalManager terminal)
     {
-        String[][] stringGrid = ReadInput.stringArrayToStringGrid(input, " ");
+        String[][] stringGrid = ReadInput.stringArrayToStringGrid(input, " ", false);
         Long[][] grid = ReadInput.parseStringGrid(stringGrid, Long::parseLong, Long.class);
 
         terminal.addProgressBar("Progress", grid.length - 1);

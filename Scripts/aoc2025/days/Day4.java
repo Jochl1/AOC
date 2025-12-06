@@ -9,7 +9,7 @@ public class Day4 implements Problem
 
     public void solvePart1(String[] input, TerminalManager terminal)
     {
-        String[][] stringGrid = ReadInput.stringArrayToStringGrid(input, "");
+        String[][] stringGrid = ReadInput.stringArrayToStringGrid(input, "", false);
         Boolean[][] grid = ReadInput.parseStringGrid(stringGrid, s -> s.equals("@"), Boolean.class);
 
         terminal.addProgressBar("Progress", 1);
@@ -21,7 +21,7 @@ public class Day4 implements Problem
 
     public void solvePart2(String[] input, TerminalManager terminal)
     {
-        String[][] stringGrid = ReadInput.stringArrayToStringGrid(input, "");
+        String[][] stringGrid = ReadInput.stringArrayToStringGrid(input, "", false);
         Boolean[][] grid = ReadInput.parseStringGrid(stringGrid, s -> s.equals("@"), Boolean.class);
 
         int count = 0;

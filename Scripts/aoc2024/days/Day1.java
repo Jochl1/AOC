@@ -10,7 +10,7 @@ public class Day1 implements Problem
 
     public void solvePart1(String[] input, TerminalManager terminal)
     {
-        String[][] lists = ReadInput.stringArrayToStringGrid(input, "   ");
+        String[][] lists = ReadInput.stringArrayToStringGrid(input, "   ", false);
         lists = ReadInput.transposeStringGrid(lists);
         terminal.println(lists[0].length);
 
@@ -34,7 +34,7 @@ public class Day1 implements Problem
 
     public void solvePart2(String[] input, TerminalManager terminal)
     {
-        String[][] lists = ReadInput.stringArrayToStringGrid(input, "   ");
+        String[][] lists = ReadInput.stringArrayToStringGrid(input, "   ", false);
 
         Long[] listA = ReadInput.parseStringArray(lists[0], Long::parseLong, Long.class);
         Long[] listB = ReadInput.parseStringArray(lists[1], Long::parseLong, Long.class);
