@@ -35,7 +35,6 @@ public class Day1 implements Problem
     public void solvePart2(String[] input, TerminalManager terminal)
     {
         String[][] lists = ReadInput.stringArrayToStringGrid(input, "   ");
-        terminal.println(lists[0].length);
 
         Long[] listA = ReadInput.parseStringArray(lists[0], Long::parseLong, Long.class);
         Long[] listB = ReadInput.parseStringArray(lists[1], Long::parseLong, Long.class);

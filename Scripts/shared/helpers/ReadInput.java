@@ -74,9 +74,9 @@ public class ReadInput
     // #region ArrayParsing
 
     @SuppressWarnings("unchecked")
-    public static <T> T[] parseStringArray(String[] input, Function<String, T> parser, Class<T> clazz)
+    public static <T> T[] parseStringArray(String[] input, Function<String, T> parser, Class<T> classOfType)
     {
-        T[] result = (T[]) java.lang.reflect.Array.newInstance(clazz, input.length);
+        T[] result = (T[]) java.lang.reflect.Array.newInstance(classOfType, input.length);
 
         for (int i = 0; i < input.length; i++)
         {
@@ -90,12 +90,15 @@ public class ReadInput
 
     // #region Grids
 
-    public static String[][] stringArrayToStringGrid(String[] input, String regexSplit)
+    public static String[][] stringArrayToStringGrid(String[] input, String regexSplit, boolean trim)
     {
         String[][] grid = new String[input.length][];
         for (int i = 0; i < input.length; i++)
         {
-            grid[i] = input[i].split(regexSplit);
+            String line = input[i];
+            if (trim)
+                line.trim();
+            grid[i] = line.split(regexSplit);
         }
         return grid;
     }
