@@ -22,4 +22,17 @@ public class Range
         String[] rawIDs = s.split("-");
         return new Range(Long.parseLong(rawIDs[0]), Long.parseLong(rawIDs[1]));
     }
+
+    @Override
+    public boolean equals(Object o)
+    {
+        if (this == o)
+            return true;
+
+        if (!(o instanceof Vector2Int))
+            return false;
+
+        Range r = (Range) o;
+        return r.min == this.min && r.max == this.max;
+    }
 }
