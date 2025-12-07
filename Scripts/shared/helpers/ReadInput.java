@@ -6,8 +6,12 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.function.Function;
 
+import jochli.terminal.TerminalManager;
+
 public class ReadInput
 {
+    public static ReadInput active;
+
     /*
      * Grids are two dimensional arrays like String[][] they are
      * String[row][colum] eg String[0] is an array containing all the values of
@@ -21,11 +25,16 @@ public class ReadInput
 
     private int year;
     private int day;
+    private TerminalManager terminal;
 
-    public ReadInput(int year, int day)
+    public ReadInput(int year, int day, TerminalManager terminal)
     {
         this.year = year;
         this.day = day;
+        this.terminal = terminal;
+
+        if (active == null)
+            active = this;
     }
 
     public String[] readInputAsStringArray()
@@ -52,6 +61,11 @@ public class ReadInput
         }
 
         return data;
+    }
+
+    public TerminalManager getTerminal()
+    {
+        return terminal;
     }
 
     public static String[] splitStringArray(String[] input, String regexSplit)
