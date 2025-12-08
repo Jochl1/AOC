@@ -1,6 +1,7 @@
 package aoc2025.days;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 
 import helpers.DSU;
@@ -54,11 +55,14 @@ public class Day8 implements Problem
         for (int i = 0; i < 3; i++)
         {
             long boxes = networkSizes.get(i);
-            // terminal.println("Network #" + (i + 1) + ": " + boxes);
+            terminal.println("Network #" + (i + 1) + ": " + boxes);
             product *= boxes;
         }
 
         terminal.println("Product of 3 largest Networks: " + product);
+        
+        // Show visualization
+        Graph3DViewer.show(positions, allEdges, usedEdges);
     }
 
     public void solvePart2(String[] input, TerminalManager terminal)
@@ -87,7 +91,7 @@ public class Day8 implements Problem
             {
                 Vector3Int posA = positions[edge.a];
                 Vector3Int posB = positions[edge.b];
-                // terminal.println("Last connection: " + posA + ", " + posB);
+                terminal.println("Last connection: " + posA + ", " + posB);
                 terminal.println("Product of x components from last connection: " + (posA.x * posB.x));
                 break;
             }
@@ -107,7 +111,12 @@ public class Day8 implements Problem
             {
                 edges.add(new Edge(i, j, positions[i].distance(positions[j])));
             }
-        }
+        }   
+
+        long[][] connection = new long[120][10];
+
+        Arrays.sort(connection, (a, b) -> { if (a[2] < b[2]) return -1; if (a[2] > b[2]) return 1; return 0;});
+
         edges.sort(Comparator.comparingDouble(e -> e.distance));
 
         return edges;
