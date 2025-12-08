@@ -87,7 +87,8 @@ public class Day7 implements Problem
 
         terminal.addProgressBar("Progress", grid[0].length / 2);
         long states = getPaths(grid, start, 0);
-        // terminal.println(GRID); if you want to look at the tree with the
+        terminal.println(GRID);
+        // if you want to look at the tree with the
         // number of paths marked at each splitter
         terminal.updateProgressBar(1.0);
         terminal.println("Possible paths: " + states);

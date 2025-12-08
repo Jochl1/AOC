@@ -43,4 +43,18 @@ public class Vector2Int
     {
         return Integer.hashCode(x) * 31 + Integer.hashCode(y);
     }
+
+    @Override
+    public String toString()
+    {
+        return "(" + x + ", " + y + ")";
+    }
+
+    public Vector2Int skalar(int a)
+    {
+        x *= a;
+        y *= a;
+
+        return this;
+    }
 }

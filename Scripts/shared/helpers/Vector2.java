@@ -42,4 +42,10 @@ public class Vector2
         return Double.hashCode(x) * 31 + Double.hashCode(y);
     }
 
+    @Override
+    public String toString()
+    {
+        return "(" + x + ", " + y + ")";
+    }
+
 }

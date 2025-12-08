@@ -4,7 +4,6 @@ import jochli.terminal.TerminalManager.Color;
 
 class Print
 {
-
     private boolean normal = true;
     private boolean bold = false;
     private boolean italic = false;
@@ -32,8 +31,7 @@ class Print
         if (message != null && message.getClass().isArray())
         {
             text = renderArray(message);
-        } 
-        else
+        } else
         {
             text = String.valueOf(message);
         }
@@ -71,20 +69,18 @@ class Print
         return sb.toString();
     }
 
-    static void clear() 
+    static void clear()
     {
-        try 
+        try
         {
-            if (System.getProperty("os.name").toLowerCase().contains("windows")) 
+            if (System.getProperty("os.name").toLowerCase().contains("windows"))
             {
                 new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
-            } 
-            else 
+            } else
             {
                 new ProcessBuilder("clear").inheritIO().start().waitFor();
             }
-        } 
-        catch (Exception e) 
+        } catch (Exception e)
         {
             // fallback
             System.out.print("\033[H\033[2J");

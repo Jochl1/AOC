@@ -35,4 +35,10 @@ public class Range
         Range r = (Range) o;
         return r.min == this.min && r.max == this.max;
     }
+
+    @Override
+    public String toString()
+    {
+        return "(" + min + "-" + max + ")";
+    }
 }
