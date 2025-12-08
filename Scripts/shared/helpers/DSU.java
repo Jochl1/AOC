@@ -1,5 +1,10 @@
 package helpers;
 
+
+///
+/// Disjoint Set Union
+///
+
 public class DSU
 {
     private int[] parents;

@@ -1,7 +1,5 @@
 package aoc2025;
 
-import java.util.Timer;
-
 import aoc2025.days.*;
 import jochli.terminal.TerminalManager;
 import helpers.ReadInput;

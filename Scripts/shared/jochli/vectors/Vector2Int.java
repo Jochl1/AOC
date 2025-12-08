@@ -1,4 +1,4 @@
-package helpers;
+package jochli.vectors;
 
 public class Vector2Int
 {
@@ -56,5 +56,37 @@ public class Vector2Int
         y *= a;
 
         return this;
+    }
+
+    public Vector2Int add(Vector2Int other) 
+    {
+        x += other.x;
+        y += other.y;
+
+        return this;
+    }
+
+    public Vector2Int sub(Vector2Int other) 
+    {
+        x -= other.x;
+        y -= other.y;
+
+        return this;
+    }
+
+    public int dotProduct(Vector2Int other) 
+    {
+        return x * other.x + y * other.y;
+    }
+
+    public double distance(Vector2Int other)
+    {
+        double squared = Math.pow(x - other.x, 2) + Math.pow(y - other.y, 2);
+        return Math.sqrt(squared);
+    }
+
+    public double magnitude() 
+    {
+        return Math.sqrt(x*x + y*y);
     }
 }

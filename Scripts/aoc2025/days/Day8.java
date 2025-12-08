@@ -6,8 +6,8 @@ import java.util.Comparator;
 import helpers.DSU;
 import helpers.Edge;
 import helpers.ReadInput;
-import helpers.Vector3Int;
 import jochli.terminal.TerminalManager;
+import jochli.vectors.Vector3Int;
 
 public class Day8 implements Problem
 {

@@ -1,4 +1,4 @@
-package helpers;
+package jochli.vectors;
 
 public class Vector3
 {
@@ -51,5 +51,55 @@ public class Vector3
     public String toString()
     {
         return "(" + x + ", " + y + ", " + z + ")";
+    }
+
+    public Vector3 skalar(double a)
+    {
+        x *= a;
+        y *= a;
+        z *= a;
+
+        return this;
+    }
+
+    public Vector3 add(Vector3 other) 
+    {
+        x += other.x;
+        y += other.y;
+        z += other.z;
+
+        return this;
+    }
+
+    public Vector3 sub(Vector3 other) 
+    {
+        x -= other.x;
+        y -= other.y;
+        z -= other.z;
+
+        return this;
+    }
+
+    public double dotProduct(Vector3 other) 
+    {
+        return x * other.x + y * other.y + z * other.z;
+    }
+
+    public double distance(Vector3 other)
+    {
+        double squared = Math.pow(x - other.x, 2) + Math.pow(y - other.y, 2) + Math.pow(z - other.z, 2);
+        return Math.sqrt(squared);
+    }
+
+    public double magnitude() 
+    {
+        return Math.sqrt(x*x + y*y + z*z);
+    }
+
+    public Vector3 normalize() 
+    {
+        double magnitude = magnitude();
+        skalar(1 / magnitude);
+        return this;
     }
 }

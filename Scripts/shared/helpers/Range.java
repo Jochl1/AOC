@@ -1,5 +1,7 @@
 package helpers;
 
+import jochli.vectors.Vector2Int;
+
 public class Range
 {
     public long min;
