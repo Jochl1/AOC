@@ -8,12 +8,6 @@ import jochli.vectors.Vector3Int;
 
 public class Graph3DViewer 
 {
-    // Overloaded method that accepts only used edges
-    public static void show(Vector3Int[] points, ArrayList<Edge> allEdges, ArrayList<Edge> usedEdges)
-    {
-        show(points, usedEdges);
-    }
-    
     public static void show(Vector3Int[] points, ArrayList<Edge> edges)
     {
         try

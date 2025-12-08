@@ -93,7 +93,7 @@ public class Day8 implements Problem
             }
         }
 
-        Graph3DViewer.show(positions, allEdges, usedEdges);
+        Graph3DViewer.show(positions, usedEdges);
     }
 
     private ArrayList<Edge> computeEdges(Vector3Int[] positions)
