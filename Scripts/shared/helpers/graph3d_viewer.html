@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Graph 3D</title>
+    <style>body{margin:0;overflow:hidden;}</style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
+<script>
+// Convert Windows path to file:// URL format
+function pathToFileUrl(path) {
+    return 'file:///' + path.replace(/\\/g, '/');
+}
+
+// Get the root directory path from the HTML file location
+const htmlPath = window.location.href;
+const rootPath = htmlPath.substring(0, htmlPath.lastIndexOf('\\Scripts\\'));
+
+// Try to load using dynamic script injection
+function loadDataAndVisualize() {
+    const script = document.createElement('script');
+    const dataPath = rootPath.replace(/file:\/\/\//g, '').replace(/\//g, '\\') + '\\graph3d_data.js';
+    
+    // Use XMLHttpRequest for better error handling
+    const xhr = new XMLHttpRequest();
+    xhr.onload = function() {
+        if (xhr.status === 200) {
+            try {
+                eval(xhr.responseText);
+                console.log('Data loaded successfully. Nodes:', nodes.length, 'Edges:', edges.length);
+                initVisualization();
+            } catch (e) {
+                console.error('Error executing data:', e);
+            }
+        }
+    };
+    xhr.onerror = function() {
+        console.error('Failed to load graph3d_data.js');
+        console.error('Tried to load from:', dataPath);
+        // Show status message
+        document.body.innerHTML = '<div style="color: red; padding: 20px; font-family: monospace;">Error loading graph3d_data.js from:<br>' + dataPath + '</div>';
+    };
+    
+    xhr.open('GET', pathToFileUrl(dataPath), true);
+    xhr.send();
+}
+
+// Wait for THREE to load
+setTimeout(loadDataAndVisualize, 500);
+
+function initVisualization() {
+    console.log('Starting visualization...');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x222222);
+    
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 10000);
+    camera.position.set(100, 100, 100);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    document.body.appendChild(renderer.domElement);
+
+    // Add light
+    const light = new THREE.DirectionalLight(0xffffff, 0.8);
+    light.position.set(100, 100, 100);
+    scene.add(light);
+    
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+    scene.add(ambientLight);
+
+    if (!nodes || nodes.length === 0) {
+        console.error('No nodes data available');
+        return;
+    }
+
+    // Add nodes
+    nodes.forEach(n=>{
+        const geo = new THREE.SphereGeometry(2, 16, 16);
+        const mat = new THREE.MeshPhongMaterial({ color: 0xff5533 });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(n.x, n.y, n.z);
+        scene.add(mesh);
+    });
+
+    // Add edges
+    if (edges && edges.length > 0) {
+        edges.forEach(e=>{
+            const a = nodes[e.a];
+            const b = nodes[e.b];
+            const points = [ new THREE.Vector3(a.x, a.y, a.z), new THREE.Vector3(b.x, b.y, b.z) ];
+            const geo = new THREE.BufferGeometry().setFromPoints(points);
+            const mat = new THREE.LineBasicMaterial({ color: 0xffffff, linewidth: 2 });
+            const line = new THREE.Line(geo, mat);
+            scene.add(line);
+        });
+    }
+
+    // Add controls
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.autoRotate = false;
+
+    // Handle window resize
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Animation loop
+    (function animate(){
+        requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+    })();
+    
+    console.log('Visualization initialized successfully');
+}
+</script>
+</body>
+</html>

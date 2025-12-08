@@ -5,6 +5,7 @@ import java.util.Comparator;
 
 import helpers.DSU;
 import helpers.Edge;
+import helpers.Graph3DViewer;
 import helpers.ReadInput;
 import jochli.terminal.TerminalManager;
 import jochli.vectors.Vector3Int;
@@ -25,13 +26,15 @@ public class Day8 implements Problem
 
         terminal.addProgressBar("Progress", positions.length - 1);
 
-        ArrayList<Edge> edges = computeEdges(positions);
+        ArrayList<Edge> allEdges = computeEdges(positions);
+        ArrayList<Edge> usedEdges = new ArrayList<>();
         DSU dsu = new DSU(positions.length);
 
         for (int i = 0; i < iterations; i++)
         {
-            Edge edge = edges.get(i);
+            Edge edge = allEdges.get(i);
             dsu.union(edge.a, edge.b);
+            usedEdges.add(edge);
         }
 
         ArrayList<Integer> networkSizes = new ArrayList<>();
@@ -70,13 +73,15 @@ public class Day8 implements Problem
 
         terminal.addProgressBar("Progress", positions.length - 1);
 
-        ArrayList<Edge> edges = computeEdges(positions);
+        ArrayList<Edge> allEdges = computeEdges(positions);
+        ArrayList<Edge> usedEdges = new ArrayList<>();
         DSU dsu = new DSU(positions.length);
 
-        for (int i = 0; i < edges.size(); i++)
+        for (int i = 0; i < allEdges.size(); i++)
         {
-            Edge edge = edges.get(i);
+            Edge edge = allEdges.get(i);
             dsu.union(edge.a, edge.b);
+            usedEdges.add(edge);
 
             if (dsu.getSets() == 1)
             {
@@ -87,6 +92,8 @@ public class Day8 implements Problem
                 break;
             }
         }
+
+        Graph3DViewer.show(positions, allEdges, usedEdges);
     }
 
     private ArrayList<Edge> computeEdges(Vector3Int[] positions)
