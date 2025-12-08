@@ -50,11 +50,20 @@ public class Day4 implements Problem
     private RemoveResult removeAccessible(Boolean[][] grid)
     {
         Boolean[][] newGrid = new Boolean[grid.length][grid[0].length];
+        
+        for (int i = 0; i < newGrid.length; i++)
+        {
+            for (int j = 0; j < newGrid[i].length; j++)
+            {
+                newGrid[i][j] = false;
+            }
+        }
+        
         int count = 0;
 
         for (int i = 0; i < grid.length; i++)
         {
-            for (int j = 0; j < grid[0].length; j++)
+            for (int j = 0; j < grid[i].length; j++)
             {
                 if (grid[i][j])
                 {
