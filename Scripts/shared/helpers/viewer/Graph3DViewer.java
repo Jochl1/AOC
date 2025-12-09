@@ -1,62 +1,72 @@
-package helpers;
+package helpers.viewer;
 
 import java.io.File;
 import java.io.FileWriter;
 import java.util.ArrayList;
 
-import jochli.vectors.Vector3Int;
+import helpers.Edge;
+import jochli.geometry.Vector3Int;
 
-public class Graph3DViewer 
+public class Graph3DViewer
 {
-    private static final String TEMP_DIR = "Scripts/shared/helpers/graph3d_temp";
-    
+    private static final String TEMP_DIR = "Scripts/shared/helpers/viewer/graph3d_temp";
+
     // Static initializer to clean up old temp files on class load
-    static {
+    static
+    {
         cleanupOldTempFiles();
     }
-    
+
     // Clean up any leftover temp files from previous runs
     private static void cleanupOldTempFiles()
     {
         try
         {
             File tempDir = new File(TEMP_DIR);
-            if (tempDir.exists() && tempDir.isDirectory()) {
+            if (tempDir.exists() && tempDir.isDirectory())
+            {
                 File[] files = tempDir.listFiles();
-                if (files != null) {
-                    for (File file : files) {
-                        if (file.isFile() && file.getName().startsWith("graph3d_viewer_")) {
-                            if (file.delete()) {
+                if (files != null)
+                {
+                    for (File file : files)
+                    {
+                        if (file.isFile() && file.getName().startsWith("graph3d_viewer_"))
+                        {
+                            if (file.delete())
+                            {
                                 System.out.println("Cleaned up old temp file: " + file.getName());
                             }
                         }
                     }
                 }
             }
-        }
-        catch (Exception e)
+        } catch (Exception e)
         {
             // Silently fail
         }
     }
-    
+
     // Overloaded method that accepts only used edges
     public static void show(Vector3Int[] points, ArrayList<Edge> allEdges, ArrayList<Edge> usedEdges)
     {
         show(points, usedEdges);
     }
-    
+
     // Static method to clean up old temp files
     public static void cleanup()
     {
         try
         {
             File tempDir = new File(TEMP_DIR);
-            if (tempDir.exists() && tempDir.isDirectory()) {
+            if (tempDir.exists() && tempDir.isDirectory())
+            {
                 File[] files = tempDir.listFiles();
-                if (files != null) {
-                    for (File file : files) {
-                        if (file.delete()) {
+                if (files != null)
+                {
+                    for (File file : files)
+                    {
+                        if (file.delete())
+                        {
                             System.out.println("Cleaned up temp file: " + file.getAbsolutePath());
                         }
                     }
@@ -64,33 +74,34 @@ public class Graph3DViewer
                 // Try to delete the temp directory if empty
                 tempDir.delete();
             }
-        }
-        catch (Exception e)
+        } catch (Exception e)
         {
             // Silently fail
         }
     }
-    
+
     public static void show(Vector3Int[] points, ArrayList<Edge> edges)
     {
         try
         {
             // Create temp directory if it doesn't exist
             File tempDir = new File(TEMP_DIR);
-            if (!tempDir.exists()) {
+            if (!tempDir.exists())
+            {
                 tempDir.mkdir();
             }
-            
+
             // Get the root directory (project root)
             String htmlPath = TEMP_DIR + "\\graph3d_viewer_" + System.currentTimeMillis() + ".html";
-            
+
             // Delete any existing temp file first
             File existingFile = new File(htmlPath);
-            if (existingFile.exists()) {
+            if (existingFile.exists())
+            {
                 existingFile.delete();
                 System.out.println("Cleaned up previous temp file");
             }
-            
+
             // Create the HTML with embedded data
             StringBuilder html = new StringBuilder();
             html.append("<!DOCTYPE html>\n");
@@ -103,12 +114,13 @@ public class Graph3DViewer
             html.append("<script src=\"https://cdn.jsdelivr.net/npm/three@0.128/build/three.min.js\"></script>\n");
             html.append("<script src=\"https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js\"></script>\n");
             html.append("<script>\n");
-            
+
             // Embed the data directly
             html.append("const nodes = [");
             for (int i = 0; i < points.length; i++)
             {
-                if (i > 0) html.append(",");
+                if (i > 0)
+                    html.append(",");
                 html.append(String.format("{id:%d, x:%d, y:%d, z:%d}", i, points[i].x, points[i].y, points[i].z));
             }
             html.append("];\n");
@@ -116,12 +128,13 @@ public class Graph3DViewer
             html.append("const edges = [");
             for (int i = 0; i < edges.size(); i++)
             {
-                if (i > 0) html.append(",");
+                if (i > 0)
+                    html.append(",");
                 Edge e = edges.get(i);
                 html.append(String.format("{a:%d, b:%d}", e.a, e.b));
             }
             html.append("];\n");
-            
+
             // Add the visualization code
             html.append("function initVisualization() {\n");
             html.append("    console.log('Starting visualization. Nodes: ' + nodes.length + ', Edges: ' + edges.length);\n");
@@ -420,7 +433,8 @@ public class Graph3DViewer
             html.append("    uiDiv.innerHTML += '<b>Animation:</b><br>';\n");
             html.append("    uiDiv.innerHTML += '<button id=\"playBtn\" style=\"padding:5px 10px; margin:3px; cursor:pointer;\">Play</button>';\n");
             html.append("    uiDiv.innerHTML += '<button id=\"resetBtn\" style=\"padding:5px 10px; margin:3px; cursor:pointer;\">Reset</button><br>';\n");
-            html.append("    uiDiv.innerHTML += '<label>Speed: <input type=\"range\" id=\"animSpeed\" min=\"1\" max=\"100\" value=\"5\" style=\"width:80px;\"></label><span id=\"speedDisplay\">5x</span><br>';\n");
+            html.append(
+                    "    uiDiv.innerHTML += '<label>Speed: <input type=\"range\" id=\"animSpeed\" min=\"1\" max=\"100\" value=\"5\" style=\"width:80px;\"></label><span id=\"speedDisplay\">5x</span><br>';\n");
             html.append("    uiDiv.innerHTML += '<label>Progress: <input type=\"range\" id=\"edgeSlider\" min=\"0\" max=\"100\" value=\"100\" style=\"width:150px;\"></label><br><br>';\n");
             html.append("    \n");
             html.append("    // Visibility controls\n");
@@ -433,11 +447,15 @@ public class Graph3DViewer
             html.append("    // Camera controls\n");
             html.append("    uiDiv.innerHTML += '<b>Camera:</b><br>';\n");
             html.append("    uiDiv.innerHTML += '<input type=\"checkbox\" id=\"toggleAutoRotate\"> Auto-Rotate<br>';\n");
-            html.append("    uiDiv.innerHTML += '<label>Rotation Speed: <input type=\"range\" id=\"rotationSpeed\" min=\"1\" max=\"50\" step=\"1\" value=\"5\" style=\"width:80px;\"></label><span id=\"rotSpeedDisplay\">5.00</span><br>';\n");
+            html.append(
+                    "    uiDiv.innerHTML += '<label>Rotation Speed: <input type=\"range\" id=\"rotationSpeed\" min=\"1\" max=\"50\" step=\"1\" value=\"5\" style=\"width:80px;\"></label><span id=\"rotSpeedDisplay\">5.00</span><br>';\n");
             html.append("    uiDiv.innerHTML += '<b>Rotation Axis:</b><br>';\n");
-            html.append("    uiDiv.innerHTML += 'X: <input type=\"range\" id=\"axisX\" min=\"-1\" max=\"1\" step=\"0.1\" value=\"0\" style=\"width:60px;\"> <span id=\"axisXDisplay\">0.00</span><br>';\n");
-            html.append("    uiDiv.innerHTML += 'Y: <input type=\"range\" id=\"axisY\" min=\"-1\" max=\"1\" step=\"0.1\" value=\"1\" style=\"width:60px;\"> <span id=\"axisYDisplay\">1.00</span><br>';\n");
-            html.append("    uiDiv.innerHTML += 'Z: <input type=\"range\" id=\"axisZ\" min=\"-1\" max=\"1\" step=\"0.1\" value=\"0\" style=\"width:60px;\"> <span id=\"axisZDisplay\">0.00</span><br>';\n");
+            html.append(
+                    "    uiDiv.innerHTML += 'X: <input type=\"range\" id=\"axisX\" min=\"-1\" max=\"1\" step=\"0.1\" value=\"0\" style=\"width:60px;\"> <span id=\"axisXDisplay\">0.00</span><br>';\n");
+            html.append(
+                    "    uiDiv.innerHTML += 'Y: <input type=\"range\" id=\"axisY\" min=\"-1\" max=\"1\" step=\"0.1\" value=\"1\" style=\"width:60px;\"> <span id=\"axisYDisplay\">1.00</span><br>';\n");
+            html.append(
+                    "    uiDiv.innerHTML += 'Z: <input type=\"range\" id=\"axisZ\" min=\"-1\" max=\"1\" step=\"0.1\" value=\"0\" style=\"width:60px;\"> <span id=\"axisZDisplay\">0.00</span><br>';\n");
             html.append("    document.body.appendChild(uiDiv);\n");
             html.append("    \n");
             html.append("    // Animation event handlers\n");
@@ -591,59 +609,69 @@ public class Graph3DViewer
             FileWriter fw = new FileWriter(htmlPath);
             fw.write(html.toString());
             fw.close();
-            
+
             System.out.println("Graph HTML written to: " + htmlPath);
 
             // Launch browser to show html
             ProcessBuilder pb = new ProcessBuilder();
             pb.command("cmd.exe", "/c", "start", htmlPath);
             pb.start();
-            
+
             System.out.println("Opening HTML file in browser");
-            
+
             // Register shutdown hook to clean up temp files
             final String tempFile = htmlPath;
             Runtime.getRuntime().addShutdownHook(new Thread(() -> {
                 deleteFileWithRetry(new File(tempFile), 10);
             }));
 
-        } 
-        catch (Exception e) 
+        } catch (Exception e)
         {
             e.printStackTrace();
         }
     }
-    
-    // Helper method to delete file with retries (in case browser still has it locked)
+
+    // Helper method to delete file with retries (in case browser still has it
+    // locked)
     private static void deleteFileWithRetry(File file, int maxRetries)
     {
-        for (int i = 0; i < maxRetries; i++) {
-            try {
-                if (file.exists()) {
-                    if (file.delete()) {
+        for (int i = 0; i < maxRetries; i++)
+        {
+            try
+            {
+                if (file.exists())
+                {
+                    if (file.delete())
+                    {
                         System.out.println("Cleaned up temp file: " + file.getAbsolutePath());
                         return;
                     }
-                } else {
+                } else
+                {
                     return; // File already gone
                 }
-            } catch (Exception e) {
+            } catch (Exception e)
+            {
                 // Retry
             }
-            
+
             // Wait a bit before retrying
-            try {
+            try
+            {
                 Thread.sleep(50);
-            } catch (InterruptedException e) {
+            } catch (InterruptedException e)
+            {
                 break;
             }
         }
-        
+
         // If we couldn't delete it, mark it for deletion on exit
-        try {
+        try
+        {
             file.deleteOnExit();
             System.out.println("Marked temp file for deletion on exit: " + file.getAbsolutePath());
-        } catch (Exception e) {
+        } catch (Exception e)
+        {
             // Silently fail
         }
     }

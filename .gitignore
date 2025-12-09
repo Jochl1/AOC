@@ -25,3 +25,4 @@ replay_pid*
 
 # Temporary graph visualization files
 graph3d_temp/
+graph2d_temp/

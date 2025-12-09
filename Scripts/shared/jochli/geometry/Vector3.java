@@ -1,4 +1,4 @@
-package jochli.vectors;
+package jochli.geometry;
 
 public class Vector3
 {
@@ -62,7 +62,7 @@ public class Vector3
         return this;
     }
 
-    public Vector3 add(Vector3 other) 
+    public Vector3 add(Vector3 other)
     {
         x += other.x;
         y += other.y;
@@ -71,7 +71,7 @@ public class Vector3
         return this;
     }
 
-    public Vector3 sub(Vector3 other) 
+    public Vector3 sub(Vector3 other)
     {
         x -= other.x;
         y -= other.y;
@@ -80,7 +80,7 @@ public class Vector3
         return this;
     }
 
-    public double dotProduct(Vector3 other) 
+    public double dotProduct(Vector3 other)
     {
         return x * other.x + y * other.y + z * other.z;
     }
@@ -91,12 +91,12 @@ public class Vector3
         return Math.sqrt(squared);
     }
 
-    public double magnitude() 
+    public double magnitude()
     {
-        return Math.sqrt(x*x + y*y + z*z);
+        return Math.sqrt(x * x + y * y + z * z);
     }
 
-    public Vector3 normalize() 
+    public Vector3 normalize()
     {
         double magnitude = magnitude();
         skalar(1 / magnitude);

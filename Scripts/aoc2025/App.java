@@ -8,7 +8,7 @@ public class App
 {
     private static TerminalManager terminal = new TerminalManager();
     private static Problem[] problems = { new Day1(), new Day2(), new Day3(), new Day4(), new Day5(), new Day6(), new Day7(), new Day8(), new Day9(), new Day10(), new Day11(), new Day12() };
-    private static String[] titels = { "Secret Entrance", "Gift Shop", "Lobby", "Printing Department", "Cafeteria", "Trash Compactor", "Laboratories", "Playground", "", "", "", "" };
+    private static String[] titels = { "Secret Entrance", "Gift Shop", "Lobby", "Printing Department", "Cafeteria", "Trash Compactor", "Laboratories", "Playground", "Movie Theater", "", "", "" };
     private static ReadInput readInput;
 
     public static void main(String[] args)

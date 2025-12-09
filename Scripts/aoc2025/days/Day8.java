@@ -6,10 +6,10 @@ import java.util.Comparator;
 
 import helpers.DSU;
 import helpers.Edge;
-import helpers.Graph3DViewer;
 import helpers.ReadInput;
+import helpers.viewer.Graph3DViewer;
+import jochli.geometry.Vector3Int;
 import jochli.terminal.TerminalManager;
-import jochli.vectors.Vector3Int;
 
 public class Day8 implements Problem
 {
@@ -60,7 +60,7 @@ public class Day8 implements Problem
         }
 
         terminal.println("Product of 3 largest Networks: " + product);
-        
+
         // Show visualization
         Graph3DViewer.show(positions, allEdges, usedEdges);
     }
@@ -111,11 +111,17 @@ public class Day8 implements Problem
             {
                 edges.add(new Edge(i, j, positions[i].distance(positions[j])));
             }
-        }   
+        }
 
         long[][] connection = new long[120][10];
 
-        Arrays.sort(connection, (a, b) -> { if (a[2] < b[2]) return -1; if (a[2] > b[2]) return 1; return 0;});
+        Arrays.sort(connection, (a, b) -> {
+            if (a[2] < b[2])
+                return -1;
+            if (a[2] > b[2])
+                return 1;
+            return 0;
+        });
 
         edges.sort(Comparator.comparingDouble(e -> e.distance));
 

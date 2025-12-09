@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.*;
 
 import helpers.ReadInput;
+import jochli.geometry.Vector2Int;
 import jochli.terminal.TerminalManager;
-import jochli.vectors.Vector2Int;
 
 public class Day7 implements Problem
 {

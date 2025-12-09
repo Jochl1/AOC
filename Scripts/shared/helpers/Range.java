@@ -1,6 +1,6 @@
 package helpers;
 
-import jochli.vectors.Vector2Int;
+import jochli.geometry.Vector2Int;
 
 public class Range
 {
