@@ -2,6 +2,7 @@ package aoc2025;
 
 import aoc2025.days.*;
 import jochli.terminal.TerminalManager;
+import helpers.AppManager;
 import helpers.ReadInput;
 
 public class App
@@ -19,7 +20,21 @@ public class App
 
     private static void run()
     {
-        int day = terminal.readInt("Which day do you want to load: ", 1, 12);
+        int day = terminal.readInt("Which day do you want to load: ", 0, 12);
+
+        if (day == 0) {
+            boolean otherYear = terminal.readString("Do you want to select another year: ", new String[] {"yes", "no", "y", "n"}) % 2 == 0;
+            if (otherYear) 
+            {
+                int newYear = terminal.readInt("Which year do you want to load: ", 2024, 2025);
+                AppManager manager = new AppManager();
+                manager.loadYear(newYear);
+            }
+            else run();
+
+            return;
+        }
+
         int part = terminal.readInt("Which part do you want to solve: ", 1, 2);
         readInput = new ReadInput(2025, day, terminal);
 
