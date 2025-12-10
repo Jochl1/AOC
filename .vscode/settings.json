@@ -1,0 +1,5 @@
+{
+    "java.project.referencedLibraries": [
+        "libs/com.microsoft.z3.jar"
+    ]
+}

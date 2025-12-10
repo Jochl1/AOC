@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 
+import com.microsoft.z3.*;
+
 public class MachineState 
 {
     private boolean[] lights;
@@ -83,6 +85,7 @@ public class MachineState
 
     /* Part 2 */
 
+    //#region Old code - works in theory but is way to slow
     public int stepsToJoltage() 
     {
         // figure out how many buttons we need to press in order to reach the required joltage levels
@@ -144,4 +147,56 @@ public class MachineState
 
         return state;
     }
+
+    //#endregion
+
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    public int minButtonPresses() throws Z3Exception 
+    {
+        int nButtons = buttons.length;
+        try (Context ctx = new Context()) {
+            Optimize opt = ctx.mkOptimize();
+
+            IntExpr[] presses = new IntExpr[nButtons];
+            for (int i = 0; i < nButtons; i++) {
+                presses[i] = ctx.mkIntConst("x" + i);
+                opt.Add(ctx.mkGe(presses[i], ctx.mkInt(0)));  // non-negative
+            }
+
+            // Add constraints for each counter
+            for (int j = 0; j < joltages.length; j++) {
+                ArithExpr sum = ctx.mkInt(0);
+                for (int i = 0; i < buttons.length; i++) {
+                    for (int k : buttons[i]) {
+                        if (k == j) sum = ctx.mkAdd(sum, presses[i]);
+                    }
+                }
+                opt.Add(ctx.mkEq(sum, ctx.mkInt(joltages[j])));
+            }
+
+            // Minimize total presses
+            ArithExpr totalPresses = ctx.mkInt(0);
+            for (IntExpr p : presses) totalPresses = ctx.mkAdd(totalPresses, p);
+            opt.MkMinimize(totalPresses);
+
+            // Solve
+            if (opt.Check() == Status.SATISFIABLE) {
+                Model model = opt.getModel();
+                int sum = 0;
+                for (IntExpr p : presses) {
+                    sum += Integer.parseInt(model.evaluate(p, true).toString());
+                }
+                return sum;
+            } else {
+                System.out.println("UNSAT");
+                return -1;
+            }
+        } catch (NumberFormatException e) 
+        {
+            e.printStackTrace();
+            return -1;
+        }
+
+    }
+
 }

@@ -41,13 +41,8 @@ public class Day10 implements Problem
         for (MachineState machine : machines) 
         {
             terminal.stepProgressBar();
-            int maxSteps = 0;
-            for (int i = 0; i < machine.joltages.length; i++) {
-                maxSteps += machine.joltages[i];
-            }
-            terminal.println("Max steps: " + maxSteps);
-
-            int steps = machine.stepsToJoltage();
+            
+            int steps = machine.minButtonPresses();
             sum += steps;
             //terminal.println(steps);
         }

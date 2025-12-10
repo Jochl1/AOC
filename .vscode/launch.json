@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Launch App",
+            "request": "launch",
+            "mainClass": "aoc2025.App",
+            "vmArgs": "-Djava.library.path=${workspaceFolder}/libs/z3/bin",
+            "env": {
+                "PATH": "${workspaceFolder}/libs/z3/bin;${env:PATH}"
+            }
+        }
+    ]
+}
