@@ -12,32 +12,30 @@ public class Day11 implements Problem
     private int indexFFT;
 
     private long[][] hash;
+    private long[] simpleHash;
 
     public void solvePart1(String[] input, TerminalManager terminal)
     {
-        devices = new String[input.length];
-        links = new int[input.length][];
+        buildDevicesAndLinks(input);
 
-        for (int i = 0; i < input.length; i++) 
-        {
-            devices[i] = input[i].split(":")[0];
-        }
+        simpleHash = new long[devices.length];
+        for (int i = 0; i < simpleHash.length; i++) simpleHash[i] = -1;
 
-        for (int i = 0; i < input.length; i++) 
-        {
-            String[] links = input[i].split(":")[1].trim().split(" ");
-            this.links[i] = new int[links.length]; 
-            for (int j = 0; j < links.length; j++) {
-                this.links[i][j] = getDeviceIndex(links[j]);
-            }
-        }
-
-        int startIndex = getDeviceIndex("you");
-        terminal.println("Paths: " + search(startIndex));
+        terminal.println("Paths: " + search(getDeviceIndex("you")));
     }
 
     public void solvePart2(String[] input, TerminalManager terminal)
     {
+        buildDevicesAndLinks(input);
+
+        hash = new long[devices.length][4];
+        for (int i = 0; i < hash.length; i++) Arrays.fill(hash[i], -1);
+            
+        terminal.println("Paths: " + searchWithCondition(getDeviceIndex("svr"), 0));
+    }
+
+    private void buildDevicesAndLinks(String[] input) 
+    {
         devices = new String[input.length];
         links = new int[input.length][];
 
@@ -55,35 +53,27 @@ public class Day11 implements Problem
             }
         }
 
-        int indexSVR = getDeviceIndex("svr");
         indexDAC = getDeviceIndex("dac");
         indexFFT = getDeviceIndex("fft");
 
-        hash = new long[devices.length][4];
-
-        for (int i = 0; i < hash.length; i++) Arrays.fill(hash[i], -1);
-            
-        long paths = searchWithCondition(indexSVR, 0);
-
-        terminal.println("Paths: " + paths);
-
-        terminal.println(hash);
     }
 
-    private int search(int index)
+    private long search(int index)
     {
         if (index == -1) return 1;
 
-        int sumOfPaths = 0;
+        if (simpleHash[index] != -1) return simpleHash[index];
+
+        long sumOfPaths = 0;
 
         for (int i = 0; i < links[index].length; i++)
         {
             sumOfPaths += search(links[index][i]);
         }
 
+        simpleHash[index] = sumOfPaths;
         return sumOfPaths;
     }
-
 
     // DFS with hashing and conditions as bitmask
     private long searchWithCondition(int node, int mask)
