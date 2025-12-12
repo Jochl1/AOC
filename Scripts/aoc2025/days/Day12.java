@@ -9,6 +9,7 @@ import jochli.terminal.TerminalManager;
 public class Day12 implements Problem
 {
     // a shape is stored as bitmasks from LSB to MSB in the first 9 bits
+    @SuppressWarnings("unused")
     private Short[] shapes;
     // a regions is stored as its own class
     private PresentRegion[] regions;
