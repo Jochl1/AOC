@@ -41,6 +41,7 @@ public class PresentRegion
         return true;
     }
 
+    @SuppressWarnings("unused")
     private boolean explore(boolean[] board, int[] remainingPieces)
     {
         if (getTotal(remainingPieces) == 0) return true;
@@ -68,6 +69,7 @@ public class PresentRegion
         return true;
     }
 
+    @SuppressWarnings("unused")
     private boolean[] placePiece(boolean[] board, int pieceIndex, int x, int y, boolean flipX, boolean flipY, int rotation)
     {
         return board;
