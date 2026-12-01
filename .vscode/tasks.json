@@ -1,0 +1,13 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build aoc2026cs",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "${workspaceFolder}/Scripts/aoc2026cs/AoC2026.csproj", "-nologo"],
+            "problemMatcher": "$msCompile",
+            "group": "build"
+        }
+    ]
+}

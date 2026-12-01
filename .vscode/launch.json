@@ -2,6 +2,15 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "type": "coreclr",
+            "name": "AoC 2026 (C#)",
+            "request": "launch",
+            "preLaunchTask": "build aoc2026cs",
+            "program": "${workspaceFolder}/Scripts/aoc2026cs/bin/Debug/net10.0/AoC2026.dll",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
             "type": "java",
             "name": "Launch App",
             "request": "launch",
