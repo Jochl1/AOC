@@ -3,6 +3,15 @@
     "configurations": [
         {
             "type": "coreclr",
+            "name": "AoC 2024 (C#)",
+            "request": "launch",
+            "preLaunchTask": "build aoc2024cs",
+            "program": "${workspaceFolder}/Scripts/aoc2024cs/bin/Debug/net10.0/AoC2024.dll",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "coreclr",
             "name": "AoC 2026 (C#)",
             "request": "launch",
             "preLaunchTask": "build aoc2026cs",
