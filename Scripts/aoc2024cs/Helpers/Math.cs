@@ -1,0 +1,99 @@
+namespace AoC.Helpers;
+
+public class Vector2Int
+{
+    public static Vector2Int Up = new Vector2Int(0, 1);
+    public static Vector2Int Down = new Vector2Int(0, -1);
+    public static Vector2Int Left = new Vector2Int(-1, 0);
+    public static Vector2Int Right = new Vector2Int(1, 0);
+
+    public int x;
+    public int y;
+
+    public Vector2Int()
+    {
+        x = 0;
+        y = 0;
+    }
+
+    public Vector2Int(int x, int y)
+    {
+        this.x = x;
+        this.y = y;
+    }
+
+    // Vektor + Vektor
+    public static Vector2Int operator +(Vector2Int a, Vector2Int b)
+        => new(a.x + b.x, a.y + b.y);
+
+    public static Vector2Int operator -(Vector2Int a, Vector2Int b)
+        => new(a.x - b.x, a.y - b.y);
+
+    // unäres Minus: -v
+    public static Vector2Int operator -(Vector2Int a)
+        => new(-a.x, -a.y);
+
+    // Vektor * Skalar und Skalar * Vektor (beide Richtungen einzeln definieren)
+    public static Vector2Int operator *(Vector2Int a, int k)
+        => new(a.x * k, a.y * k);
+    public static Vector2Int operator *(int k, Vector2Int a)
+        => a * k;
+
+    public static Vector2Int operator /(Vector2Int a, int k)
+        => new(a.x / k, a.y / k);
+
+    public static Vector2Int operator %(Vector2Int a, int k)
+        => new(a.x % k, a.y % k);
+
+    public bool Equals(Vector2Int? other)
+        => other is not null && x == other.x && y == other.y;
+
+    public override bool Equals(object? obj)
+        => Equals(obj as Vector2Int);
+
+    public override int GetHashCode()
+        => HashCode.Combine(x, y);
+
+    // optional: damit auch == und != value-basiert funktionieren
+    public static bool operator ==(Vector2Int? a, Vector2Int? b)
+        => a is null ? b is null : a.Equals(b);
+    public static bool operator !=(Vector2Int? a, Vector2Int? b)
+        => !(a == b);
+
+    public override string ToString()
+    {
+        return "(" + x + "," + y + ")";
+    }
+
+    public Vector2Int RotateLeft()
+    {
+        return new Vector2Int(-y, x);
+    }
+
+    public Vector2Int RotateRight()
+    {
+        return new Vector2Int(y, -x);
+    }
+}
+
+public class Vector3Int
+{
+    public int x;
+    public int y;
+    public int z;
+
+    public Vector3Int()
+    {
+        x = 0;
+        y = 0;
+        z = 0;
+    }
+
+    public Vector3Int(int x, int y, int z)
+    {
+        this.x = x;
+        this.y = y;
+        this.z = z;
+    }
+
+}

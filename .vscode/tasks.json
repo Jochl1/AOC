@@ -2,12 +2,52 @@
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "build aoc2024cs",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "${workspaceFolder}/Scripts/aoc2024cs/AoC2024.csproj", "-nologo"],
+            "problemMatcher": "$msCompile",
+            "group": "build"
+        },
+        {
+            "label": "watch aoc2024cs (day/part)",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "watch", "--project", "${workspaceFolder}/Scripts/aoc2024cs/AoC2024.csproj",
+                "--", "${input:aocDay}", "${input:aocPart}", "${input:aocExample}"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "isBackground": true,
+            "problemMatcher": "$msCompile",
+            "presentation": { "focus": true, "panel": "dedicated" }
+        },
+        {
+            "label": "watch aoc2024cs (menu)",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["watch", "--project", "${workspaceFolder}/Scripts/aoc2024cs/AoC2024.csproj"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "isBackground": true,
+            "problemMatcher": "$msCompile",
+            "presentation": { "focus": true, "panel": "dedicated" }
+        },
+        {
             "label": "build aoc2026cs",
             "type": "process",
             "command": "dotnet",
             "args": ["build", "${workspaceFolder}/Scripts/aoc2026cs/AoC2026.csproj", "-nologo"],
             "problemMatcher": "$msCompile",
             "group": "build"
+        }
+    ],
+    "inputs": [
+        { "id": "aocDay", "type": "promptString", "description": "Tag", "default": "12" },
+        { "id": "aocPart", "type": "pickString", "description": "Teil", "options": ["1", "2"], "default": "2" },
+        {
+            "id": "aocExample", "type": "pickString", "description": "Input",
+            "options": [ { "label": "Beispiel", "value": "e" }, { "label": "Echter Input", "value": "-" } ],
+            "default": "e"
         }
     ]
 }
