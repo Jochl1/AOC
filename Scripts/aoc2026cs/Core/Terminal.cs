@@ -2,7 +2,7 @@ using System.Diagnostics;
 
 namespace AoC.Core;
 
-/// <summary>Console helpers: prompts, colors, titles and a progress bar.</summary>
+/// <summary>Console helpers: prompts, colors, titles, waiting and a progress bar.</summary>
 public static class Terminal
 {
     /// <summary>True while a progress bar line is open (no newline written yet).</summary>
@@ -37,6 +37,12 @@ public static class Terminal
         if (color is { } c) Console.ForegroundColor = c;
         Console.Write(message);
         if (color is not null) Console.ResetColor();
+    }
+
+    /// <summary>Pauses the program for the given number of milliseconds, e.g. to watch output step by step.</summary>
+    public static void Wait(int ms)
+    {
+        if (ms > 0) Thread.Sleep(ms);
     }
 
     public static string ReadString(string prompt)
