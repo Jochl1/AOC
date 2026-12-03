@@ -33,6 +33,18 @@ public sealed partial class Input
         return grid;
     }
 
+    /// <summary>Rectangular grid with every char mapped by a selector: grid[row, col] = selector(char)
+    /// (short lines padded with <paramref name="pad"/> before mapping). E.g. Grid2D(c => c == '#') -> bool[,].</summary>
+    public T[,] Grid2D<T>(Func<char, T> selector, char pad = ' ')
+    {
+        int rows = Lines.Length, cols = Lines.Max(l => l.Length);
+        var grid = new T[rows, cols];
+        for (int r = 0; r < rows; r++)
+            for (int c = 0; c < cols; c++)
+                grid[r, c] = selector(c < Lines[r].Length ? Lines[r][c] : pad);
+        return grid;
+    }
+
     /// <summary>Lines as digit grid ("123" -> [1, 2, 3]).</summary>
     public int[][] DigitGrid() => Lines.Select(l => l.Select(c => c - '0').ToArray()).ToArray();
 

@@ -39,6 +39,21 @@ public static class Terminal
         if (color is not null) Console.ResetColor();
     }
 
+    /// <summary>Prints a 2D grid row by row, each cell mapped to a char (default: ToString()).
+    /// E.g. WriteGrid(boolGrid, b => b ? '#' : '.').</summary>
+    public static void WriteGrid<T>(T[,] grid, Func<T, char>? cell = null)
+    {
+        CloseProgressLine();
+        var sb = new System.Text.StringBuilder();
+        for (int r = 0; r < grid.GetLength(0); r++)
+        {
+            for (int c = 0; c < grid.GetLength(1); c++)
+                sb.Append(cell is null ? grid[r, c]?.ToString() : cell(grid[r, c]));
+            sb.AppendLine();
+        }
+        Console.Write(sb);
+    }
+
     /// <summary>Pauses the program for the given number of milliseconds, e.g. to watch output step by step.</summary>
     public static void Wait(int ms)
     {
