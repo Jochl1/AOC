@@ -60,6 +60,38 @@ public static class Terminal
         if (ms > 0) Thread.Sleep(ms);
     }
 
+    /// <summary>Waits for a single key press (not echoed) and returns it. With allowed keys given,
+    /// other keys are ignored. The prompt is removed again afterwards.</summary>
+    public static ConsoleKey ReadKey(string? prompt = null, params ConsoleKey[] allowed)
+    {
+        CloseProgressLine();
+        if (prompt is not null) Write(prompt, ConsoleColor.DarkGray);
+        try
+        {
+            if (Console.IsInputRedirected)
+            {
+                // No real console (redirected input): Enter = Spacebar, "q"/"esc" or end of input = Escape.
+                string? line = Console.ReadLine()?.Trim().ToLowerInvariant();
+                return line is null or "q" or "esc" ? ConsoleKey.Escape : ConsoleKey.Spacebar;
+            }
+            while (true)
+            {
+                var key = Console.ReadKey(intercept: true).Key;
+                if (allowed.Length == 0 || allowed.Contains(key)) return key;
+            }
+        }
+        finally
+        {
+            if (prompt is not null && !Console.IsInputRedirected)
+                Console.Write("\r" + new string(' ', prompt.Length) + "\r");
+        }
+    }
+
+    /// <summary>For stepping through a simulation: Space/Enter = next step (true), Esc = stop (false).
+    /// Usage: <c>for (int step = 0; ; step++) { ...draw...; if (!Terminal.WaitStep()) break; }</c></summary>
+    public static bool WaitStep(string prompt = "[Space] next step   [Esc] stop") =>
+        ReadKey(prompt, ConsoleKey.Spacebar, ConsoleKey.Enter, ConsoleKey.Escape) != ConsoleKey.Escape;
+
     public static string ReadString(string prompt)
     {
         Write(prompt, ConsoleColor.Cyan);
