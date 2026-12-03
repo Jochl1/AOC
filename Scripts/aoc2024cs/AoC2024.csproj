@@ -10,4 +10,9 @@
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
+  <!-- Gemeinsamer Core und Helpers für alle Jahre (verlinkt, keine Kopie) -->
+  <ItemGroup>
+    <Compile Include="../shared/cs/**/*.cs" LinkBase="Shared" />
+  </ItemGroup>
+
 </Project>

@@ -154,25 +154,3 @@ public class Vector2Long
         return new Vector2Long(y, -x);
     }
 }
-
-public class Vector3Int
-{
-    public int x;
-    public int y;
-    public int z;
-
-    public Vector3Int()
-    {
-        x = 0;
-        y = 0;
-        z = 0;
-    }
-
-    public Vector3Int(int x, int y, int z)
-    {
-        this.x = x;
-        this.y = y;
-        this.z = z;
-    }
-
-}

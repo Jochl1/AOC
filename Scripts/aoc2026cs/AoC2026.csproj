@@ -10,9 +10,9 @@
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
-  <!-- Helpers aus aoc2024cs mitbenutzen (verlinkt, keine Kopie) -->
+  <!-- Gemeinsamer Core und Helpers für alle Jahre (verlinkt, keine Kopie) -->
   <ItemGroup>
-    <Compile Include="..\aoc2024cs\Helpers\**\*.cs" LinkBase="Helpers" />
+    <Compile Include="../shared/cs/**/*.cs" LinkBase="Shared" />
   </ItemGroup>
 
 </Project>
