@@ -14,7 +14,7 @@ public class Day14 : IDay
     {
         Vector2Int space = new Vector2Int(101, 103);
         int[] quadrants = new int[4];
-        map = new bool[space.y,space.x];
+        map = new bool[space.y, space.x];
 
         using var bar = Terminal.Progress("Progress", input.Count);
         foreach (var line in input.Lines)
@@ -38,31 +38,73 @@ public class Day14 : IDay
     public object? Part2(Input input)
     {
         Vector2Int space = new Vector2Int(101, 103);
-        int[] quadrants = new int[4];
-        
-        for (int step = 0; ; step++)
+        List<Robot> robots = new();
+
+        foreach (var line in input.Lines)
         {
-            map = new bool[space.y,space.x];
-
-            foreach (var line in input.Lines)
-            {
-                var ints = Input.ExtractInts(line);
-                Vector2Int position = new Vector2Int(ints[0], ints[1]);
-                Vector2Int velocity = new Vector2Int(ints[2], ints[3]);
-                Robot robot = new Robot(position, velocity, space);
-                robot.Simulate(step);
-                map[robot.GetPosition().y, robot.GetPosition().x] = true;
-                int quadrant = robot.CheckQuadrant();
-                if (quadrant != -1) quadrants[quadrant]++;
-            }
-
-            Terminal.WriteLine($"Grid after {step} steps:");
-            Terminal.WriteGrid(map, b => b ? '#' : '.');
-
-            if (!Terminal.WaitStep()) break;
+            var ints = Input.ExtractInts(line);
+            Vector2Int position = new Vector2Int(ints[0], ints[1]);
+            Vector2Int velocity = new Vector2Int(ints[2], ints[3]);
+            Robot robot = new Robot(position, velocity, space);
+            robots.Add(robot);
         }
 
-        return null;
+        int answer = int.MaxValue;
+        var bar = Terminal.Progress("Progress", space.x * space.y);
+
+        for (int step = 0; step < space.x * space.y; step++)
+        {
+            bar.Step();
+            map = new bool[space.y, space.x];
+
+            foreach (Robot robot in robots)
+            {
+                map[robot.GetPosition().y, robot.GetPosition().x] = true;
+                robot.Simulate(1);
+            }
+
+            if (CheckMapForTree(map))
+            {
+                if (answer > step) answer = step;
+                Terminal.WriteLine($"Grid after {step} steps:");
+                Terminal.WriteGrid(map, b => b ? '#' : '.');
+            }
+        }
+
+        return answer;
+    }
+
+    private bool CheckMapForTree(bool[,] map)
+    {
+        for (int y = 0; y < map.GetLength(0); y++)
+        {
+            for (int x = 0; x < map.GetLength(1); x++)
+            {
+                if (map[y, x])
+                {
+                    bool found = true;
+
+                    for (int step = 0; step < 15; step++)
+                    {
+                        if (x + step >= map.GetLength(1))
+                        {
+                            found = false;
+                            break;
+                        }
+
+                        if (!map[y, x + step])
+                        {
+                            found = false;
+                            break;
+                        }
+                    }
+
+                    if (found) return true;
+                }
+            }
+        }
+
+        return false;
     }
 
 }
