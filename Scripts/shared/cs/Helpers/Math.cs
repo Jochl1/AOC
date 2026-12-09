@@ -1,3 +1,5 @@
+using AoC.Core;
+
 namespace AoC.Helpers;
 
 public class Vector2Int
@@ -239,5 +241,77 @@ public class Vector2Long
     public Vector2Long RotateRight()
     {
         return new Vector2Long(y, -x);
+    }
+}
+
+
+
+public class Matrix
+{
+    public const double EPSILON = 1e-9;
+
+    /// <summary> 
+    /// Expects a double[n][n+1] array, where 0..n are the coefficients and n+1 is the result
+    /// Solves until it is a reduced row echelo form so undertemined systems work too.
+    /// </summary>
+    public double[][] GaussJordanElimination(double[][] matrix)
+    {
+        int height = matrix.Length;
+        if (height == 0)
+        {
+            Terminal.WriteLine("Matrix is empty!"); 
+            return matrix;
+        }
+        int width = matrix[0].GetLength(0);
+        int pivotRow = 0;
+
+        for (int collum = 0; collum < width - 1; collum++)
+        {
+            // find largest coefficient
+            double largestCoefficient = 0;
+            int largestCoefficientRowIndex = -1;
+
+            for (int row = pivotRow; row < height; row++)
+            {
+                double coefficient = matrix[row][collum];
+                double coefficientAbs = Math.Abs(coefficient);
+                if (coefficientAbs > Math.Abs(largestCoefficient) && coefficientAbs > EPSILON)
+                {
+                    largestCoefficient = coefficient;
+                    largestCoefficientRowIndex = row;
+                }
+            }
+
+            // no non zero coefficient found skip this collum and try the next
+            if (largestCoefficientRowIndex == -1) continue;
+            
+            // swap rows with largest coefficient
+            var temp = matrix[largestCoefficientRowIndex];
+            matrix[largestCoefficientRowIndex] = matrix[pivotRow];
+            matrix[pivotRow] = temp;
+
+            // normalize pivotRow
+            for (int element = 0; element < width; element++)
+            {
+                matrix[pivotRow][element] /= largestCoefficient;
+            }
+
+            // clean up the other rows
+            for (int row = 0; row < height; row++)
+            {
+                // skip the pivot row
+                if (row == pivotRow) continue;
+
+                double factor = matrix[row][collum];
+                for (int element = 0; element < width; element++)
+                {
+                    matrix[row][element] -= factor * matrix[pivotRow][element];
+                }
+            }
+
+            pivotRow++;
+        }
+
+        return matrix;
     }
 }

@@ -13,6 +13,8 @@ public class Day07 : IDay
 
     private Dictionary<string, (string, Vector2Int)> fromPositions = new();
 
+    private Dictionary<string, int> symbols = new();
+
     public object? Part1(Input input)
     {
         using var bar = Terminal.Progress("Progress", input.Count);
@@ -22,66 +24,204 @@ public class Day07 : IDay
             instructions.Add(new Instruction(line));
         }
 
-        List<string> needed = new();
-        List<string> neededForFrom = new();
-        needed.Add("SHOVEL");
+        Stack<string> stack = new();
+        stack.Push("SHOVEL");
 
-        while (needed.Count > 0)
+        while (stack.Count > 0)
         {
-            Instruction instruction = FindInstructionWith(needed[0]);
+            string target = stack.Peek();
 
-            switch (instruction.type)
-            {
-                case Instruction.Type.Is:
-                    if (neededForFrom.Contains(instruction.target)) ResolveFrom(instruction.target);
-                    positions.Add(instruction.target, instruction.position);
-                    instructions.Remove(instruction);
-                    break;
-                case Instruction.Type.From:
-                    if (positions.ContainsKey(instruction.from))
-                        positions.Add(instruction.target, positions[instruction.from] + instruction.position);
-                    else
+            List<Instruction> instructions = FindInstructionsWith(target);
+
+            foreach (Instruction instruction in instructions)
+            {   
+                if (CanResolve(instruction))
+                {
+                    stack.Pop();
+                    Resolve(instruction);   
+                }
+                else
+                {
+                    switch (instruction.type)
                     {
-                        fromPositions.Add(instruction.target, (instruction.from, instruction.position));
-                        if (!neededForFrom.Contains(instruction.from)) neededForFrom.Add(instruction.from);
+                        case Instruction.Type.From: 
+                            if (!stack.Contains(instruction.from)) stack.Push(instruction.from); 
+                            break;
+                        case Instruction.Type.Between: 
+                            if (!positions.ContainsKey(instruction.from) && !stack.Contains(instruction.from)) stack.Push(instruction.from); 
+                            if (!positions.ContainsKey(instruction.to) && !stack.Contains(instruction.to)) stack.Push(instruction.to); 
+                            break;
                     }
-                    instructions.Remove(instruction);
-                    break;
-                case Instruction.Type.Between:
-                    if (positions.ContainsKey(instruction.to))
-            }
-
+                }
+            } 
         }
 
-        return null;
+        return positions["SHOVEL"];
     }
 
-    private void ResolveFrom(string target)
+    private bool CanResolve(Instruction instruction)
     {
-        for (int i = fromPositions.Count - 1; i > 0; i--)
+        int count = 0;
+        switch (instruction.type)
         {
-            var kv = fromPositions.ElementAt(i);
+            case Instruction.Type.Is: return true;
+            case Instruction.Type.From: 
+                count = 0;
+                if (positions.ContainsKey(instruction.target)) count++;
+                if (positions.ContainsKey(instruction.from)) count++;
+                return count > 0;
+            case Instruction.Type.Between: 
+                count = 0;
+                if (positions.ContainsKey(instruction.target)) count++;
+                if (positions.ContainsKey(instruction.from)) count++;
+                if (positions.ContainsKey(instruction.to)) count++;
+                return count >= 2;
+        }
 
-            if (kv.Value.Item1 == target)
+        return false;
+    }
+
+    private void Resolve(Instruction instruction)
+    {
+        switch (instruction.type)
+        {
+            case Instruction.Type.Is: 
+                positions.Add(instruction.target, instruction.position); 
+                return;
+            case Instruction.Type.From: 
+                if (positions.ContainsKey(instruction.from)) positions.Add(instruction.target, positions[instruction.from] + instruction.position);
+                else positions.Add(instruction.from, positions[instruction.target] + (instruction.position * -1));
+                return;
+            case Instruction.Type.Between:
+
+                if (positions.ContainsKey(instruction.target))
+                {
+                    if (positions.ContainsKey(instruction.from)) positions.Add(instruction.to, positions[instruction.target] + (positions[instruction.target] - positions[instruction.from]));
+                    else positions.Add(instruction.from, positions[instruction.target] + (positions[instruction.target] - positions[instruction.to]));
+                }
+                else positions.Add(instruction.target, (positions[instruction.from] + positions[instruction.to]) / 2);
+                return;
+        }
+
+    }
+
+    private  List<Instruction> FindInstructionsWith(string target)
+    {
+        List<Instruction> instructions = new();
+
+        foreach (Instruction instruction in this.instructions)
+        {
+            if (instruction.target == target || instruction.from == target || instruction.to == target)
             {
-                positions.Add(kv.Key, positions[kv.Value.Item1] + kv.Value.Item2);
+                instructions.Add(instruction);
             }
         }
-    }
 
-    private Instruction FindInstructionWith(string target)
-    {
-        foreach (Instruction instruction in instructions)
-        {
-            if (instruction.target == target) return instruction;
-        }
-
-        return null;
+        return instructions;
     }
 
     public object? Part2(Input input)
     {
-        return null;
+        using var bar = Terminal.Progress("Progress", 4);
+
+        foreach (var line in input.Lines)
+        {
+            Instruction instruction = new Instruction(line);
+            instructions.Add(instruction);
+
+            switch (instruction.type)
+            {
+                case Instruction.Type.Is: 
+                    GetCollum(instruction.target); 
+                break;
+                case Instruction.Type.From: 
+                    GetCollum(instruction.target); 
+                    GetCollum(instruction.from); 
+                break;
+                case Instruction.Type.Between: 
+                    GetCollum(instruction.target); 
+                    GetCollum(instruction.from); 
+                    GetCollum(instruction.to); 
+                break;
+            }
+        }
+
+        bar.Step();
+
+        int width = symbols.Count + 1;
+        int height = instructions.Count;
+
+        double[][] xMatrix = new double[height][];
+        double[][] yMatrix = new double[height][];
+        
+
+        for (int row = 0; row < height; row++)
+        {
+            xMatrix[row] = new double[width];
+            yMatrix[row] = new double[width];
+        }
+
+        for (int row = 0; row < height; row++)
+        {
+            Instruction instruction = instructions[row];
+            switch (instruction.type)
+            {
+                case Instruction.Type.Is:
+                    xMatrix[row][GetCollum(instruction.target)] = 1;
+                    yMatrix[row][GetCollum(instruction.target)] = 1;
+                    xMatrix[row][width - 1] = instruction.position.x;
+                    yMatrix[row][width - 1] = instruction.position.y;
+                break;
+                case Instruction.Type.From:
+                    xMatrix[row][GetCollum(instruction.target)] = 1;
+                    yMatrix[row][GetCollum(instruction.target)] = 1;
+                    xMatrix[row][GetCollum(instruction.from)] = -1;
+                    yMatrix[row][GetCollum(instruction.from)] = -1;
+                    xMatrix[row][width - 1] = instruction.position.x;
+                    yMatrix[row][width - 1] = instruction.position.y;
+                break;
+                case Instruction.Type.Between:
+                    xMatrix[row][GetCollum(instruction.target)] = 2;
+                    yMatrix[row][GetCollum(instruction.target)] = 2;
+                    xMatrix[row][GetCollum(instruction.from)] = -1;
+                    yMatrix[row][GetCollum(instruction.from)] = -1;
+                    xMatrix[row][GetCollum(instruction.to)] = -1;
+                    yMatrix[row][GetCollum(instruction.to)] = -1;
+                    xMatrix[row][width - 1] = 0;
+                    yMatrix[row][width - 1] = 0;
+                break;
+            }
+        }
+
+        bar.Step();
+
+        Matrix solver = new Matrix();
+
+        xMatrix = solver.GaussJordanElimination(xMatrix);
+        bar.Step();
+
+        yMatrix = solver.GaussJordanElimination(yMatrix);
+        bar.Step();
+
+        Vector2Int position = new();
+
+        for (int row = 0; row < height; row++)
+        {
+            if (xMatrix[row][GetCollum("X")] > Matrix.EPSILON) position.x = (int)Math.Round(xMatrix[row][width - 1]);
+        }
+
+        for (int row = 0; row < height; row++)
+        {
+            if (yMatrix[row][GetCollum("X")] > Matrix.EPSILON) position.y = (int)Math.Round(yMatrix[row][width - 1]);
+        }
+
+        return position;
+    }
+
+    private int GetCollum(string symbol)
+    {
+        if (!symbols.ContainsKey(symbol)) symbols.Add(symbol, symbols.Count);
+        return symbols[symbol];
     }
 
 }
@@ -128,6 +268,18 @@ public class Instruction
             position = new Vector2Int(int.Parse(numbers[0]), int.Parse(numbers[1]));
             from = targets[1];
         }
+    }
+
+    public override string ToString()
+    {
+        switch (type)
+        {
+            case Type.Is: return $"{target} is {position}";
+            case Type.From: return $"{target} is {position} from {from}";
+            case Type.Between: return $"{target} is between {from} and {to}";
+        }
+
+        return "Instruction could not be parsed!";
     }
 
 

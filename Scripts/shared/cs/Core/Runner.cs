@@ -18,6 +18,7 @@ public static class Runner
         var days = assembly.GetTypes()
             .Where(t => typeof(IDay).IsAssignableFrom(t) && t is { IsAbstract: false, IsInterface: false })
             .Select(t => (IDay)Activator.CreateInstance(t)!)
+            .Where(d => d.Day > 0) // Day0.template.cs is only a copy template
             .ToDictionary(d => d.Day);
 
         string inputDir = FindInputDir();
